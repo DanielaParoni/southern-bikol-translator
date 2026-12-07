@@ -1,0 +1,16 @@
+Split_A,Split_B,Field,Check,Overlap
+train,validation,Sentence_ID,exact,0
+train,validation,SOUTHERN,exact,0
+train,validation,SOUTHERN,normalized,0
+train,validation,TAGALOG,exact,0
+train,validation,TAGALOG,normalized,0
+train,test,Sentence_ID,exact,0
+train,test,SOUTHERN,exact,0
+train,test,SOUTHERN,normalized,0
+train,test,TAGALOG,exact,0
+train,test,TAGALOG,normalized,0
+validation,test,Sentence_ID,exact,0
+validation,test,SOUTHERN,exact,0
+validation,test,SOUTHERN,normalized,0
+validation,test,TAGALOG,exact,0
+validation,test,TAGALOG,normalized,0

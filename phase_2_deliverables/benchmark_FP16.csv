@@ -1,0 +1,6 @@
+Mode,Sentence_ID,Source,Reference,Translation,Latency_ms,Model_memory_MB
+FP16,TG-PDN-1108,Alin uya sa duwang bado ang mas bagay saako para sa kasal sa sabado?,Alin dito sa dalawang damit ang mas bagay sa akin para sa kasal sa Sabado?,Alin dito sa dalawang damit ang mas mahalaga sa akin para sa kasal sa Sabado?,606.7923814000096,1243.787264
+FP16,TG-PDN-0378,Magpahingalo mun-a kita sa payag mantang tirik pa ang sirang ka aldaw.,Magpahinga muna tayo sa kubo habang tirik pa ang matinding sikat ng araw.,Magpahinga muna tayo sa bahay mamaya pa ang sirang araw.,508.9594701999886,1243.787264
+FP16,TG-PDN-0706,Kaipo nato maglaog sa aga ta may igibo daa kita.,Kailangan natin pumasok bukas kasi may gagawin daw tayo.,Gusto nating maglagay bukas dahil may gagawin daw tayo.,565.874179399907,1243.787264
+FP16,TG-PDN-0742,Salamat ta nakabayad din kami ning utang namo sa tindahan.,Salamat at nakabayad na rin kami sa utang namin sa tindahan.,Salamat dahil nakabayad kami ng utang namin sa tindahan.,352.56286960011494,1243.787264
+FP16,TG-PDN-0501,Dai mo paglingawan na parungon ang bentilador buda ilaw pag maluwas ka na sa kuwarto.,Huwag mong kalimutang patayin ang bentilador at ilaw kapag lalabas ka na ng kuwarto.,Huwag mong kalimutang parungon ang bentilador at ilaw kapag lumabas ka na sa kuwarto.,629.754633599805,1243.787264

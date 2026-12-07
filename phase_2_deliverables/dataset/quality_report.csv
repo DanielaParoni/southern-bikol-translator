@@ -1,0 +1,11 @@
+Check,Passed
+Minimum corpus size,True
+No missing values,True
+No empty fields,True
+Unique sentence IDs,True
+Unique normalized source,True
+Unique normalized target,True
+No duplicate sentence pairs,True
+Expected training size,True
+Expected validation size,True
+Expected testing size,True

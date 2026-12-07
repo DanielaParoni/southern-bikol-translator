@@ -1,0 +1,11 @@
+Sentence_ID,SOUTHERN,TAGALOG,Reason
+TG-PDN-1112,Alin ba ang mas halani na agihan papunta sa talon ang agi sa salog o burol?,"Alin ba ang mas malapit na daan papunta sa talon, ang dadaan sa ilog o sa burol?",Repeated normalized target
+TG-PDN-1113,Mas magayon nang maingat ngunyan kaysa magsisi pag muri na ang gabos.,Mas mabuti nang maging maingat ngayon kaysa magsisi kapag huli na ang lahat.,Repeated normalized target
+TG-PDN-1115,Mas gusto kong makihuron ning atubangan kaysa sa chat tanganing mas malinaw.,Mas gusto kong makipag-usap nang harapan kaysa sa chat lang dahil mas malinaw.,Repeated normalized target
+TG-PDN-1118,Mas makusog ang ulan ngunyan na bulan kumpara nong mga naka agi na taon.,Mas malakas ang ulan ngayong buwan kumpara noong nakaraang taon.,Repeated normalized target
+TG-PDN-1120,Mas apurado intindihon ang paliwanag mo pag may kaibahang halimbawa.,Mas madaling intindihin ang paliwanag mo kapag may kasamang halimbawa.,Repeated normalized target
+TG-PDN-1121,Alin ang iinoton nato gibuhon ngunyan maglaba mun-a o mamalengke na sa baryo?,"Alin ang uunahin nating gawin ngayon, maglaba muna o mamalengke na sa bayan?",Repeated normalized target
+TG-PDN-1124,Mas masilam ang prutas pag hinog sa puon kasya sa pilit na yapahinog sa kalburo.,Mas masarap ang prutas kapag hinog sa puno kaysa sa pilit na pinahinog sa kalburo.,Repeated normalized target
+TG-PDN-1126,Arin sa duwang cellphone na uni ang mas awat malobat ang bateri?,Alin sa dalawang cellphone na ito ang mas matagal malowbat ang baterya?,Repeated normalized target
+TG-PDN-1127,Mas maugma ang simpleng salu-salo ng pamilya kaysa sa magarbong handaan na puro utang.,Mas masaya ang simpleng salu-salo ng pamilya kaysa sa magarbong handaan na puro utang.,Repeated normalized target
+TG-PDN-1129,Mas gusto ko ang sisila na may gata buda siki kaysa sa mga pakaong mahahamis.,Mas gusto ko ang ulam na may gata at sili kaysa sa mga pagkaing matatamis.,Repeated normalized target

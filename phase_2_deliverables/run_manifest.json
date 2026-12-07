@@ -1,0 +1,18 @@
+{
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "source_proxy": "tgl_Latn",
+  "target_lang": "tgl_Latn",
+  "max_length": 128,
+  "dataset_sha256": "6861cfe8c2c51ad553a0023993c14a6680e0453a3256935080c348a4b65a8461",
+  "epochs": 20,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "learning_rate": 0.0003,
+  "optimizer": "adamw_torch",
+  "scheduler": "linear",
+  "warmup_ratio": 0.05,
+  "seed": 42,
+  "batch_size": 4,
+  "gradient_accumulation": 4
+}

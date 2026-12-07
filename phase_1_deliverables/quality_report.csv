@@ -1,0 +1,9 @@
+Check,Passed
+Minimum corpus size,True
+No missing values,True
+No empty sentences,True
+Unique IDs,True
+Unique normalized source,True
+Unique normalized target,True
+No duplicate pairs,True
+Normalization idempotent,True
