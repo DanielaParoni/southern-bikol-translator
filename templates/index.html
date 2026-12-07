@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bikol-Tagalog NMT · Southern Catanduanes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --surface: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --emerald-soft: #ecfdf5;
+      --emerald-text: #047857;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .top-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .hw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-secondary);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .translator-shell {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .lang-header {
+      background: #fcfcfd;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.85rem 1.25rem;
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .lang-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .lang-tag-tgt {
+      background: var(--emerald-soft);
+      color: var(--emerald-text);
+    }
+
+    .pane-divider {
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    @media (max-width: 767.98px) {
+      .pane-divider {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    .editor-area {
+      border: none;
+      outline: none;
+      box-shadow: none !important;
+      resize: none;
+      width: 100%;
+      min-height: 210px;
+      padding: 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .editor-area::placeholder {
+      color: #94a3b8;
+    }
+
+    .output-area {
+      min-height: 210px;
+      padding: 1.25rem;
+      font-size: 1.125rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      background-color: #fafbfc;
+    }
+
+    .output-placeholder {
+      color: #94a3b8;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .btn-translate {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.6rem 1.4rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-translate:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.38);
+      color: #fff;
+    }
+
+    .btn-translate:disabled {
+      opacity: 0.7;
+      color: #fff;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .feedback-box {
+      background: #f8fafc;
+      border-top: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem;
+    }
+
+    .star-btn {
+      cursor: pointer;
+      font-size: 1.35rem;
+      color: #cbd5e1;
+      border: none;
+      background: transparent;
+      padding: 0 2px;
+      line-height: 1;
+      transition: transform 0.1s ease, color 0.15s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .star-btn.active {
+      color: #f59e0b;
+    }
+
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.04);
+      overflow: hidden;
+    }
+
+    .table > :not(caption) > * > * {
+      padding: 0.85rem 1.1rem;
+      border-bottom-color: #f1f5f9;
+    }
+
+    .table thead th {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #64748b;
+      background-color: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* Modern aesthetic refresh */
+    :root {
+      --bg-canvas: #f4f7f5;
+      --surface: #ffffff;
+      --border-subtle: #e3ebe6;
+      --text-primary: #172b27;
+      --text-secondary: #61736d;
+      --accent: #087f68;
+      --accent-hover: #066b59;
+      --accent-soft: #e5f5ef;
+      --emerald-soft: #e5f5ef;
+      --emerald-text: #087f68;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 8% 0%, rgba(8,127,104,.09), transparent 30rem),
+        radial-gradient(ellipse at 95% 12%, rgba(215,157,91,.10), transparent 25rem),
+        var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    .top-nav {
+      background: rgba(255,255,255,.82);
+      border-bottom: 1px solid rgba(220,232,225,.9);
+      box-shadow: 0 5px 24px rgba(26,58,48,.035);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #087f68, #36a88a);
+      box-shadow: 0 7px 18px rgba(8,127,104,.22);
+    }
+
+    .hw-pill {
+      background: rgba(255,255,255,.78);
+      border-color: #e1eae5;
+      border-radius: 999px;
+      padding: .45rem .8rem;
+    }
+
+    .page-intro {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      overflow: hidden;
+      padding: 1.8rem 2rem;
+      border: 1px solid #e0ebe4;
+      border-radius: 24px;
+      background: linear-gradient(115deg, #ffffff 0%, #f0f8f3 68%, #e7f4ed 100%);
+      box-shadow: 0 12px 34px rgba(26,58,48,.045);
+    }
+
+    .intro-copy { position: relative; z-index: 1; }
+    .intro-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: .38rem .7rem;
+      border-radius: 999px;
+      color: #087f68;
+      background: #e3f4ec;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .11em;
+    }
+
+    .page-intro h1 {
+      margin: .8rem 0 .45rem;
+      font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+      line-height: 1.13;
+      letter-spacing: -.055em;
+      font-weight: 750;
+      color: #17342c;
+    }
+
+    .page-intro h1 span { color: #087f68; }
+
+    .page-intro p {
+      max-width: 590px;
+      margin: 0;
+      color: #64766e;
+      font-size: .94rem;
+      line-height: 1.65;
+    }
+
+    .intro-mark {
+      flex: 0 0 112px;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      border-radius: 32px;
+      color: rgba(255,255,255,.96);
+      font-size: 3rem;
+      transform: rotate(7deg);
+      background: linear-gradient(145deg, #0b8a70, #55b895);
+      box-shadow: 0 16px 28px rgba(8,127,104,.2);
+    }
+
+    .translator-shell, .history-card {
+      border: 1px solid #e0e9e3;
+      border-radius: 22px;
+      box-shadow: 0 14px 38px rgba(26,58,48,.055);
+    }
+
+    .lang-header {
+      padding: 1rem 1.4rem;
+      background: #fbfdfb;
+    }
+
+    .lang-badge { color: #203c33; }
+
+    .lang-tag {
+      border-radius: 999px;
+      background: #e4f4ed;
+      color: #087f68;
+      padding: .28rem .65rem;
+    }
+
+    .lang-tag-tgt {
+      background: #e9f2fb;
+      color: #316b9b;
+    }
+
+    .pane-divider { border-color: #e6eee8; }
+
+    .editor-area, .output-area {
+      min-height: 235px;
+      padding: 1.5rem;
+      font-size: 1.06rem;
+      line-height: 1.8;
+    }
+
+    .editor-area:focus { background: #fcfffd; }
+    .output-area { background: #f8fbf9; }
+
+    .chip-btn {
+      border-color: #dce9e1;
+      background: #fff;
+      color: #52675e;
+      padding: .38rem .8rem;
+    }
+        .chip-btn:hover {
+      border-color: #79bca3;
+      color: #087f68;
+      background: #eaf7f0;
+    }
+
+    .btn-translate {
+      border-radius: 13px;
+      padding: .72rem 1.25rem;
+      background: linear-gradient(135deg, #087f68, #20a17d);
+      box-shadow: 0 7px 18px rgba(8,127,104,.22);
+    }
+
+    .btn-translate:hover:not(:disabled) {
+      box-shadow: 0 10px 22px rgba(8,127,104,.28);
+    }
+
+    .metric-pill {
+      border-color: #e0eae4;
+      background: #fbfdfb;
+      border-radius: 10px;
+      padding: .38rem .7rem;
+    }
+
+    .feedback-box { background: #f7fbf8; }
+
+    .history-card .table thead th {
+      background: #f4f8f5;
+      color: #65776e;
+      letter-spacing: .075em;
+    }
+
+    .table > :not(caption) > * > * { padding: .95rem 1.1rem; }
+    .table tbody tr:hover { background: #f8fcf9; }
+
+    .form-control, .form-select {
+      border-color: #dce8e0;
+      border-radius: 10px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #70b99f;
+      box-shadow: 0 0 0 .2rem rgba(8,127,104,.11);
+    }
+
+    kbd {
+      border-radius: 5px;
+      padding: .15rem .35rem;
+    }
+
+    @media (max-width: 767.98px) {
+      .page-intro { padding: 1.35rem; }
+      .intro-mark {
+        flex-basis: 66px;
+        width: 66px;
+        height: 66px;
+        border-radius: 21px;
+        font-size: 1.8rem;
+      }
+      .page-intro h1 { font-size: 1.7rem; }
+      .lang-header { padding: .9rem 1rem; }
+      .editor-area, .output-area {
+        min-height: 190px;
+        padding: 1.1rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .intro-mark { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sticky Glass Navbar -->
+  <nav class="top-nav py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2.5">
+        <span class="brand-icon me-2">
+          <i class="bi bi-translate"></i>
+        </span>
+        <div>
+          <div class="fw-bold fs-6 lh-sm">
+            Southern Catanduanes Bikol → Tagalog
+          </div>
+          <div class="text-muted" style="font-size: 0.75rem;">
+            LoRA-Adapted NLLB-200 Neural Machine Translation
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="hw-pill">
+          <span class="status-dot"></span>
+          <span>{{ health.device }} · {{ health.precision }}</span>
+        </span>
+
+        <span class="hw-pill font-mono">
+          <i class="bi bi-gpu-card text-primary"></i>
+          <span>{{ health.static_vram_mb }} / {{ health.total_vram_mb }} MB</span>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 pb-5">
+
+    <!-- Modern page introduction -->
+    <section class="page-intro mb-4">
+      <div class="intro-copy">
+        <span class="intro-eyebrow">
+          <i class="bi bi-translate me-1"></i>
+          LOCAL LANGUAGE TECHNOLOGY
+        </span>
+
+        <h1>
+          Bridging languages,<br>
+          <span>bringing communities closer.</span>
+        </h1>
+
+        <p>
+          Translate Southern Catanduanes Bikol into Tagalog with your adapted neural translation model.
+        </p>
+      </div>
+
+      <div class="intro-mark" aria-hidden="true">
+        <i class="bi bi-chat-square-heart"></i>
+      </div>
+    </section>
+
+    <!-- Model Info Strip -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-2 mb-3 text-muted"
+         style="font-size: 0.78rem;">
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span>
+          <i class="bi bi-cpu me-1"></i>
+          Base:
+          <code class="text-dark">{{ health.base_model }}</code>
+        </span>
+
+        <span>•</span>
+
+        <span>
+          <i class="bi bi-layers me-1"></i>
+          Adapter:
+          <code class="text-primary">{{ health.lora_adapter }}</code>
+        </span>
+      </div>
+
+      <div>
+        <span>
+          Startup Load:
+          <strong class="text-dark">{{ health.load_time_s }}s</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- Main Translator Card -->
+    <div class="translator-shell mb-4">
+
+      <!-- Language Bar -->
+      <div class="lang-header row g-0 align-items-center">
+
+        <div class="col-md-6 d-flex justify-content-between align-items-center pe-md-3 mb-2 mb-md-0">
+          <div class="lang-badge">
+            <span>Southern Catanduanes Bikol</span>
+            <span class="lang-tag">San Miguel / Mid-South</span>
+          </div>
+
+          <button type="button"
+                  class="btn btn-sm btn-link text-decoration-none text-muted p-0"
+                  id="clearBtn"
+                  title="Clear input">
+            <i class="bi bi-x-lg"></i> Clear
+          </button>
+        </div>
+
+        <div class="col-md-6 d-flex justify-content-between align-items-center ps-md-3">
+          <div class="lang-badge">
+            <span>Tagalog</span>
+            <span class="lang-tag lang-tag-tgt font-mono">tgl_Latn</span>
+          </div>
+
+          <button type="button"
+                  class="btn btn-sm btn-outline-secondary rounded-pill px-3"
+                  id="copyBtn"
+                  disabled>
+            <i class="bi bi-clipboard me-1"></i> Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual Text Panes -->
+      <div class="row g-0">
+
+        <!-- Input Pane -->
+        <div class="col-md-6 pane-divider d-flex flex-column justify-content-between">
+
+          <textarea
+            id="sourceText"
+            class="editor-area"
+            maxlength="1000"
+            placeholder="Mag-type o mag-paste nin pangungusap sa Southern Catanduanes Bikol..."
+          ></textarea>
+
+          <div class="px-3 pb-3 pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+            <div class="d-flex flex-wrap gap-1 align-items-center">
+              <span class="text-muted me-1" style="font-size: 0.75rem;">Try:</span>
+
+              <button type="button"
+                      class="chip-btn sample-btn"
+                      data-text="Nagkaon ka na?">
+                Nagkaon ka na?
+              </button>
+
+              <button type="button"
+                      class="chip-btn sample-btn"
+                      data-text="Maayong aga sa inyo gabos.">
+                Maayong aga...
+              </button>
+
+              <button type="button"
+                      class="chip-btn sample-btn"
+                      data-text="Hain na an mga aki ta mauran na?">
+                Hain na an mga aki...
+              </button>
+            </div>
+
+            <span class="text-muted font-mono"
+                  style="font-size: 0.73rem;"
+                  id="charCount">
+              0 / 1000
+            </span>
+          </div>
+        </div>
+
+        <!-- Output Pane -->
+        <div class="col-md-6 d-flex flex-column justify-content-between"
+             style="background-color: #fafbfc;">
+
+          <div id="translatedOutput"
+               class="output-area output-placeholder">
+            Lalabas dito ang Tagalog translation...
+          </div>
+
+          <div class="px-3 pb-3 pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+
+            <div class="d-flex flex-wrap gap-2">
+
+              <span class="metric-pill font-mono">
+                <i class="bi bi-lightning-charge-fill text-warning"></i>
+                <span id="latencyMetric">— ms</span>
+              </span>
+
+              <span class="metric-pill font-mono">
+                <i class="bi bi-memory text-primary"></i>
+                <span id="vramMetric">— MB</span>
+              </span>
+
+              <span class="metric-pill font-mono">
+                <i class="bi bi-hash text-secondary"></i>
+                <span id="recordIdMetric">—</span>
+              </span>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Footer -->
+      <div class="px-4 py-3 bg-white border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div class="d-flex align-items-center gap-2">
+
+          <label for="numBeams"
+                 class="text-muted mb-0"
+                 style="font-size: 0.82rem; font-weight: 500;">
+            <i class="bi bi-sliders2 me-1"></i>
+            Beam Width:
+          </label>
+
+          <select id="numBeams"
+                  class="form-select form-select-sm rounded-3 w-auto"
+                  style="font-size: 0.82rem;">
+            <option value="1">1 (Greedy · Fastest)</option>
+            <option value="2">2 (Balanced)</option>
+            <option value="4" selected>4 (Default · Best Quality)</option>
+            <option value="6">6 (Wide Search)</option>
+          </select>
+
+          <span class="text-muted d-none d-lg-inline ms-2"
+                style="font-size: 0.75rem;">
+            Press
+            <kbd class="bg-light text-dark border">Ctrl</kbd>
+            +
+            <kbd class="bg-light text-dark border">Enter</kbd>
+            to translate
+          </span>
+        </div>
+
+        <button type="button"
+                id="translateBtn"
+                class="btn btn-translate d-inline-flex align-items-center gap-2">
+
+          <span id="translateSpinner"
+                class="spinner-border spinner-border-sm d-none"
+                role="status"></span>
+
+          <i class="bi bi-stars" id="translateIcon"></i>
+          <span>Translate to Tagalog</span>
+        </button>
+      </div>
+
+      <!-- Evaluator Rating Drawer -->
+      <div id="feedbackCard" class="feedback-box d-none">
+        <div class="row align-items-center g-2">
+
+          <div class="col-md-4 d-flex align-items-center gap-2">
+            <span class="small fw-semibold text-secondary">
+              Quality Rating:
+            </span>
+               <div id="starGroup" aria-label="Star rating">
+              <button type="button" class="star-btn" data-value="1">★</button>
+              <button type="button" class="star-btn" data-value="2">★</button>
+              <button type="button" class="star-btn" data-value="3">★</button>
+              <button type="button" class="star-btn" data-value="4">★</button>
+              <button type="button" class="star-btn" data-value="5">★</button>
+            </div>
+          </div>
+
+          <div class="col-md-5">
+            <input
+              type="text"
+              id="feedbackNote"
+              class="form-control form-control-sm rounded-3"
+              placeholder="Optional evaluator note (e.g., lexical accuracy, dialect nuance)..."
+            />
+          </div>
+
+          <div class="col-md-3 text-md-end">
+            <button type="button"
+                    id="saveFeedbackBtn"
+                    class="btn btn-sm btn-dark rounded-3 px-3">
+              Save Rating
+            </button>
+            <span id="feedbackStatus" class="small ms-2"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SQLite Audit Log Card -->
+    <div class="history-card">
+      <div class="px-4 py-3 bg-white border-bottom d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-database-check text-primary"></i>
+          <h6 class="mb-0 fw-bold" style="font-size: 0.92rem;">
+            Translation Audit Logs
+          </h6>
+          <span class="badge rounded-pill bg-light text-secondary border"
+                style="font-size: 0.7rem;">SQLite</span>
+        </div>
+
+        <button type="button"
+                id="refreshHistoryBtn"
+                class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+          <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0"
+               style="font-size: 0.86rem;">
+          <thead>
+            <tr>
+              <th style="width: 60px;">ID</th>
+              <th>Southern Bikol Source</th>
+              <th>Tagalog Translation</th>
+              <th style="width: 80px;">Beams</th>
+              <th style="width: 110px;">Latency</th>
+              <th style="width: 120px;">Peak VRAM</th>
+              <th style="width: 95px;">Rating</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyTableBody">
+            <tr>
+              <td colspan="7" class="text-center text-muted py-4">
+                Loading translation logs...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let currentTranslationId = null;
+    let selectedRating = 0;
+
+    const sourceTextEl = document.getElementById("sourceText");
+    const charCountEl = document.getElementById("charCount");
+    const translatedOutputEl = document.getElementById("translatedOutput");
+    const translateBtn = document.getElementById("translateBtn");
+    const translateSpinner = document.getElementById("translateSpinner");
+    const translateIcon = document.getElementById("translateIcon");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const numBeamsEl = document.getElementById("numBeams");
+
+    const latencyMetricEl = document.getElementById("latencyMetric");
+    const vramMetricEl = document.getElementById("vramMetric");
+    const recordIdMetricEl = document.getElementById("recordIdMetric");
+
+    const feedbackCard = document.getElementById("feedbackCard");
+    const starButtons = document.querySelectorAll(".star-btn");
+    const feedbackNoteEl = document.getElementById("feedbackNote");
+    const saveFeedbackBtn = document.getElementById("saveFeedbackBtn");
+    const feedbackStatusEl = document.getElementById("feedbackStatus");
+    const historyTableBody = document.getElementById("historyTableBody");
+
+    // Character counter
+    function updateCharCount() {
+      charCountEl.textContent =
+        `${sourceTextEl.value.length} / 1000`;
+    }
+
+    sourceTextEl.addEventListener("input", updateCharCount);
+
+    // Keyboard shortcut: Ctrl + Enter
+    sourceTextEl.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        translateBtn.click();
+      }
+    });
+
+    // Star rating
+    function updateStars(rating) {
+      selectedRating = rating;
+
+      starButtons.forEach((btn) => {
+        const val = Number(btn.dataset.value);
+        btn.classList.toggle("active", val <= rating);
+      });
+    }
+
+    starButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateStars(Number(btn.dataset.value));
+      });
+    });
+
+    // Sample sentences
+    document.querySelectorAll(".sample-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sourceTextEl.value = btn.dataset.text;
+        updateCharCount();
+        sourceTextEl.focus();
+      });
+    });
+
+    // Clear input
+    clearBtn.addEventListener("click", () => {
+      sourceTextEl.value = "";
+      updateCharCount();
+
+      translatedOutputEl.textContent =
+        "Lalabas dito ang Tagalog translation...";
+
+      translatedOutputEl.classList.add("output-placeholder");
+      copyBtn.disabled = true;
+      feedbackCard.classList.add("d-none");
+
+      currentTranslationId = null;
+
+      latencyMetricEl.textContent = "— ms";
+      vramMetricEl.textContent = "— MB";
+      recordIdMetricEl.textContent = "—";
+    });
+
+    // Copy translation
+    copyBtn.addEventListener("click", async () => {
+      const text = translatedOutputEl.textContent.trim();
+
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+
+        const originalHtml = copyBtn.innerHTML;
+
+        copyBtn.innerHTML =
+          '<i class="bi bi-check2 me-1"></i> Copied';
+
+        setTimeout(() => {
+          copyBtn.innerHTML = originalHtml;
+        }, 1500);
+
+      } catch (err) {
+        alert("Unable to copy translation.");
+      }
+    });
+
+    // Prevent HTML injection
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Load translation history
+    async function loadHistory() {
+      try {
+        const res = await fetch("/api/history?limit=15");
+
+        if (!res.ok) {
+          throw new Error("Failed to load history.");
+        }
+
+        const data = await res.json();
+
+        if (!data.items || data.items.length === 0) {
+          historyTableBody.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center text-muted py-4">
+                No translations recorded yet. Try translating a sentence above!
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        historyTableBody.innerHTML = data.items
+          .map((item) => {
+
+            const ratingBadge = item.rating
+              ? `<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">${item.rating} ★</span>`
+              : `<span class="text-muted">—</span>`;
+
+            return `
+              <tr>
+                <td class="text-muted font-mono">#${item.id}</td>
+                <td>${escapeHtml(item.source_text)}</td>
+                <td class="fw-medium text-dark">
+                  ${escapeHtml(item.translated_text)}
+                </td>
+                <td class="font-mono">${item.num_beams}</td>
+                <td class="font-mono">${item.latency_ms} ms</td>
+                <td class="font-mono">${item.peak_vram_mb} MB</td>
+                <td>${ratingBadge}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+      } catch (err) {
+        historyTableBody.innerHTML = `
+          <tr>
+            <td colspan="7" class="text-center text-danger py-4">
+              Failed to load translation logs.
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    // Translation request
+    translateBtn.addEventListener("click", async () => {
+      const text = sourceTextEl.value.trim();
+
+      if (!text) {
+        sourceTextEl.focus();
+        return;
+      }
+
+      translateBtn.disabled = true;
+      translateSpinner.classList.remove("d-none");
+      translateIcon.classList.add("d-none");
+
+      feedbackStatusEl.textContent = "";
+
+      try {
+        const res = await fetch("/api/translate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            text: text,
+            num_beams: Number(numBeamsEl.value)
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail || "Translation failed.");
+        }
+
+        translatedOutputEl.textContent = data.translated_text;
+        translatedOutputEl.classList.remove("output-placeholder");
+
+        copyBtn.disabled = false;
+
+        latencyMetricEl.textContent =
+          `${data.latency_ms} ms`;
+
+        vramMetricEl.textContent =
+          `${data.peak_vram_mb} MB`;
+
+        recordIdMetricEl.textContent =
+          `#${data.id}`;
+
+        currentTranslationId = data.id;
+
+        updateStars(0);
+        feedbackNoteEl.value = "";
+
+        feedbackCard.classList.remove("d-none");
+
+        await loadHistory();
+
+      } catch (err) {
+        translatedOutputEl.textContent =
+          `Error: ${err.message}`;
+
+        translatedOutputEl.classList.remove("output-placeholder");
+
+      } finally {
+        translateBtn.disabled = false;
+        translateSpinner.classList.add("d-none");
+        translateIcon.classList.remove("d-none");
+      }
+    });
+
+    // Save feedback rating
+    saveFeedbackBtn.addEventListener("click", async () => {
+      if (!currentTranslationId || selectedRating < 1) {
+        feedbackStatusEl.textContent =
+          "Select 1–5 stars first.";
+
+        feedbackStatusEl.className =
+          "small text-danger ms-2";
+
+        return;
+      }
+
+      saveFeedbackBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/feedback", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            translation_id: currentTranslationId,
+            rating: selectedRating,
+            feedback_note: feedbackNoteEl.value.trim() || null
+          })
+        });
+
+        if (!res.ok) {
+          throw new Error("Could not save rating.");
+        }
+
+        feedbackStatusEl.textContent = "Saved!";
+
+        feedbackStatusEl.className =
+          "small text-success fw-medium ms-2";
+
+        await loadHistory();
+
+      } catch (err) {
+        feedbackStatusEl.textContent = err.message;
+
+        feedbackStatusEl.className =
+          "small text-danger ms-2";
+
+      } finally {
+        saveFeedbackBtn.disabled = false;
+      }
+    });
+
+    // Refresh history
+    document
+      .getElementById("refreshHistoryBtn")
+      .addEventListener("click", loadHistory);
+
+    // Initial history load
+    loadHistory();
+  </script>
+</body>
+</html>         
