@@ -1,0 +1,15 @@
+{
+  "test_samples": 226,
+  "base_model": {
+    "BLEU": 12.73,
+    "chrF++": 38.52,
+    "TER": 77.81,
+    "eval_time_s": 31.39
+  },
+  "finetuned_lora": {
+    "BLEU": 46.07,
+    "chrF++": 66.51,
+    "TER": 32.24,
+    "eval_time_s": 25.36
+  }
+}
