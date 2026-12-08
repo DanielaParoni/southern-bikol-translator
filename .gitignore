@@ -1,5 +1,42 @@
+# Local environments and secrets
 .venv/
+venv/
 .env
-__pycache__/
+.env.*
+!.env.example
+*.token
+*_token
+*_token.json
+*_token.txt
+*_token.env
+*token*.txt
+*api_key*
+*apikey*
+*secret*
+secrets/
+secrets.*
+credentials.*
+*_credentials.*
+*.pem
+*.key
+
+# Local databases
 *.db
+*.sqlite
 *.sqlite3
+
+# Python caches and test/tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Temporary and editor files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+*.log

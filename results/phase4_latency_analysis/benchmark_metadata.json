@@ -1,0 +1,100 @@
+{
+  "status": "COMPLETED",
+  "started_at_utc": "2026-12-07T13:34:38.064971+00:00",
+  "validation_csv": "phase_2_deliverables/dataset/validation.csv",
+  "validation_split_only": true,
+  "held_out_test_split_used": false,
+  "base_model_id": "facebook/nllb-200-distilled-600M",
+  "base_model_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+  "adapter_id": "Krisnami/southern-bikol-tagalog-nllb-lora",
+  "adapter_revision": "a69ada419aec1a4ade98cd8288856d2f847fe6b7",
+  "source_language_proxy": "tgl_Latn",
+  "target_language": "tgl_Latn",
+  "precision": "FP16",
+  "batch_size": 1,
+  "num_beams": 4,
+  "max_length": 128,
+  "repetitions_per_sentence": 3,
+  "initial_unmeasured_warmup_runs": 1,
+  "length_groups_inclusive": [
+    [
+      1,
+      10
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      21,
+      30
+    ],
+    [
+      31,
+      128
+    ]
+  ],
+  "target_ms_strictly_below": 300.0,
+  "p95_method": "nearest-rank",
+  "timing_boundary": "CUDA synchronize; monotonic timer starts; model.generate() only; CUDA synchronize; timer stops. Excludes model load, tokenization, host-to-device transfer, decoding, HTTP, and database operations.",
+  "software": {
+    "python": "3.10.12",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "torch": "2.6.0+cu126",
+    "torch_cuda_runtime": "12.6",
+    "transformers": "4.46.3",
+    "peft": "0.21.3",
+    "huggingface_hub": "0.36.2"
+  },
+  "environment_offline_flags": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "tokenizer": {
+    "class": "NllbTokenizerFast",
+    "source_language_proxy": "tgl_Latn",
+    "source_tokenizer_base_revision": "f8d333a098d19b4fd9a8b18f94170487ad3f821d",
+    "special_tokens_included_in_count": true,
+    "truncation_max_length": 128,
+    "target_language_token": "tgl_Latn",
+    "forced_bos_token_id": 256174
+  },
+  "selected_sentence_counts_by_group": {
+    "1-10": {
+      "selected": 4,
+      "requested": 5,
+      "shortage": 1
+    },
+    "11-20": {
+      "selected": 5,
+      "requested": 5,
+      "shortage": 0
+    },
+    "21-30": {
+      "selected": 5,
+      "requested": 5,
+      "shortage": 0
+    },
+    "31-128": {
+      "selected": 4,
+      "requested": 5,
+      "shortage": 1
+    }
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 2050",
+    "total_mib": 4095.5,
+    "free_mib_before_load": 3299.7,
+    "used_mib_before_load": 795.8,
+    "minimum_free_mib_required_before_load": 2500
+  },
+  "model_adapter_load_time_s": 7.17,
+  "static_model_allocated_mib": 1186.17,
+  "completed_at_utc": "2026-12-07T13:35:49.772386+00:00",
+  "selected_sentence_count": 18,
+  "measured_run_count": 54,
+  "initial_unmeasured_warmup_sentence_id": "TG-PDN-1108",
+  "peak_allocated_mib_during_measured_runs": 1235.01,
+  "summary_csv": "latency_summary.csv",
+  "raw_measurements_csv": "latency_runs.csv"
+}

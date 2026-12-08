@@ -1,3 +1,4 @@
+import math
 import os
 import threading
 import time
@@ -20,6 +21,7 @@ class TranslatorService:
         self.hf_token = os.getenv("HF_TOKEN")
         self.base_model_id = os.getenv("BASE_MODEL_ID", "facebook/nllb-200-distilled-600M")
         self.lora_adapter_id = os.getenv("LORA_ADAPTER_ID", "Krisnami/southern-bikol-tagalog-nllb-lora")
+        self.lora_revision = os.getenv("LORA_REVISION", "a69ada419aec1a4ade98cd8288856d2f847fe6b7")
         self.src_lang_proxy = "tgl_Latn"
         self.tgt_lang = "tgl_Latn"
         self.max_length = 128
@@ -61,6 +63,7 @@ class TranslatorService:
         self.model = PeftModel.from_pretrained(
             base_model,
             self.lora_adapter_id,
+            revision=self.lora_revision,
             token=self.hf_token,
         )
         self.model.eval()
@@ -74,6 +77,36 @@ class TranslatorService:
 
         # Warm-up pass so first user request avoids CUDA kernel initialization overhead
         self.translate("Marhay na aga.", num_beams=1)
+
+    def _compute_confidence(self, outputs: Any) -> float:
+        """Return uncalibrated token confidence, not translation accuracy; invalid scores yield 0.0."""
+        if not getattr(outputs, "scores", None):
+            return 0.0
+        beam_indices = getattr(outputs, "beam_indices", None)
+        transition_scores = self.model.compute_transition_scores(
+            outputs.sequences,
+            outputs.scores,
+            beam_indices=beam_indices,
+            normalize_logits=True,
+        )
+        seq_tokens = outputs.sequences[0, -transition_scores.shape[1]:]
+        special_ids = set(self.tokenizer.all_special_ids)
+        if self.forced_bos_id is not None:
+            special_ids.add(int(self.forced_bos_id))
+
+        valid_log_probs = []
+        for tok_id, log_prob in zip(seq_tokens.tolist(), transition_scores[0].tolist()):
+            if int(tok_id) in special_ids:
+                continue
+            if not math.isfinite(log_prob):
+                return 0.0
+            valid_log_probs.append(log_prob)
+
+        if not valid_log_probs:
+            return 0.0
+        mean_log_prob = sum(valid_log_probs) / len(valid_log_probs)
+        confidence = math.exp(mean_log_prob)
+        return round(max(0.0, min(1.0, confidence)), 4)
 
     def translate(self, text: str, num_beams: int = 4) -> Dict[str, Any]:
         if self.model is None or self.tokenizer is None:
@@ -99,13 +132,19 @@ class TranslatorService:
                     forced_bos_token_id=self.forced_bos_id,
                     max_length=self.max_length,
                     num_beams=num_beams,
+                    return_dict_in_generate=True,
+                    output_scores=True,
                 )
+
+                translated_text = self.tokenizer.batch_decode(
+                    outputs.sequences, skip_special_tokens=True
+                )[0].strip()
+                confidence_score = self._compute_confidence(outputs)
 
                 if self.device.type == "cuda":
                     torch.cuda.synchronize()
 
             latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
-            translated_text = self.tokenizer.batch_decode(outputs, skip_special_tokens=True)[0].strip()
 
             peak_vram_mb = (
                 _to_mb(torch.cuda.max_memory_allocated(0))
@@ -116,6 +155,7 @@ class TranslatorService:
         return {
             "source_text": clean_text,
             "translated_text": translated_text,
+            "confidence_score": confidence_score,
             "num_beams": num_beams,
             "latency_ms": latency_ms,
             "peak_vram_mb": peak_vram_mb,
@@ -133,6 +173,7 @@ class TranslatorService:
             "precision": "FP16" if self.dtype == torch.float16 else "FP32",
             "base_model": self.base_model_id,
             "lora_adapter": self.lora_adapter_id,
+            "lora_revision": self.lora_revision,
             "load_time_s": self.load_time_s,
             "static_vram_mb": self.static_vram_mb,
             "total_vram_mb": total_vram_mb,

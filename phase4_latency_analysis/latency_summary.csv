@@ -1,0 +1,6 @@
+token_length_group,distinct_sentences,measured_runs,mean_ms,median_ms,min_ms,max_ms,p95_nearest_rank_ms,under_300ms_runs,under_300ms_percent,availability
+1-10,4,12,608.89,605.35,526.5,705.49,705.49,0,0.0,AVAILABLE
+11-20,5,15,1062.03,1011.64,902.11,1566.82,1566.82,0,0.0,AVAILABLE
+21-30,5,15,1508.7,1446.32,1273.03,1828.57,1828.57,0,0.0,AVAILABLE
+31-128,4,12,1532.34,1441.44,1265.4,2025.39,2025.39,0,0.0,AVAILABLE
+Overall,18,54,1189.92,1269.21,526.5,2025.39,1828.57,0,0.0,AVAILABLE

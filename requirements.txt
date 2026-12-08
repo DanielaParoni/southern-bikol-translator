@@ -1,0 +1,11 @@
+# Verified application deployment environment (Python 3.10.12).
+# The PyTorch release is pinned here; select its platform/CUDA wheel as described in README.md.
+fastapi==0.162.5
+uvicorn==0.54.0
+pydantic==2.14.4
+jinja2==3.1.6
+torch==2.6.0
+transformers==4.46.3
+peft==0.21.3
+python-dotenv==1.2.4
+sentencepiece==0.2.3

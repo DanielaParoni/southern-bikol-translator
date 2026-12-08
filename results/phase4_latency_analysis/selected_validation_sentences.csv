@@ -1,0 +1,19 @@
+sentence_id,validation_data_row,source_text,token_count_including_special_tokens,token_length_group
+TG-PDN-1108,1,Alin uya sa duwang bado ang mas bagay saako para sa kasal sa sabado?,21,21-30
+TG-PDN-0378,2,Magpahingalo mun-a kita sa payag mantang tirik pa ang sirang ka aldaw.,24,21-30
+TG-PDN-0706,3,Kaipo nato maglaog sa aga ta may igibo daa kita.,17,11-20
+TG-PDN-0742,4,Salamat ta nakabayad din kami ning utang namo sa tindahan.,14,11-20
+TG-PDN-0501,5,Dai mo paglingawan na parungon ang bentilador buda ilaw pag maluwas ka na sa kuwarto.,27,21-30
+TG-PDN-0325,6,Ngata ta parong nasusulo na goma uya sa may saksakan?,18,11-20
+TG-PDN-0726,7,Kabinilis maubos ning imo ko ngunyan bagi sana gaagi sa palad ko yung sahod!,23,21-30
+TG-PDN-0275,8,Ang dakol naghahapot kung sain hari ang dakulang imo yapanggibo nila ning bagong halong?,25,21-30
+TG-PDN-0116,9,Yapag-adalan ning mga magtatalok ang bagong paagi ning pagtatalok.,18,11-20
+TG-PDN-1225,10,Dai ka magpahiro ta yasunday ko pa ang buhok mo.,16,11-20
+TG-PDN-0733,47,Eu ngani pero mas mahal taka.,9,1-10
+TG-PDN-0262,49,Totoo ba ang tsismis sa palengke na maparibod na daa haring abroad ang panganay nina Aling Bebang sa masunod na bulan?,36,31-128
+TG-PDN-0720,55,Nalingawan ko na pangalan mo.,9,1-10
+TG-PDN-0995,89,"Pag dakol karimpi ang gakanap pataas sa gilid ning salog, ibig sabihon kayun mabag-o ang panahon.",31,31-128
+TG-PDN-0272,105,"Nainyog ko silang gabulongan sa likod ning kapilya kasobago, bagi may dakulang sikreto silang yapag-hulunan.",31,31-128
+TG-PDN-0307,111,Sain ka naman hari kuso banggi?,10,1-10
+TG-PDN-0576,131,Paki-check kung kumpleto na ang gabos na pinamakal ta bag-o kita magsakay sa traysikel.,31,31-128
+TG-PDN-0615,196,Mayad ta nagimata ka pa.,10,1-10

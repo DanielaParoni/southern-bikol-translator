@@ -56,27 +56,6 @@
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
 
-    .hw-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 500;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface);
-      color: var(--text-secondary);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-    }
-
     .translator-shell {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
@@ -194,16 +173,18 @@
       color: #fff;
     }
 
-    .metric-pill {
+    .output-metadata {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 0.4rem;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.3rem 0.65rem;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
+      gap: 0.5rem 1.1rem;
+      font-size: 0.76rem;
+      color: #74857c;
+    }
+
+    .output-metadata strong {
+      color: #52675e;
+      font-weight: 600;
     }
 
     .feedback-box {
@@ -287,13 +268,6 @@
       border-radius: 14px;
       background: linear-gradient(145deg, #087f68, #36a88a);
       box-shadow: 0 7px 18px rgba(8,127,104,.22);
-    }
-
-    .hw-pill {
-      background: rgba(255,255,255,.78);
-      border-color: #e1eae5;
-      border-radius: 999px;
-      padding: .45rem .8rem;
     }
 
     .page-intro {
@@ -416,13 +390,6 @@
       box-shadow: 0 10px 22px rgba(8,127,104,.28);
     }
 
-    .metric-pill {
-      border-color: #e0eae4;
-      background: #fbfdfb;
-      border-radius: 10px;
-      padding: .38rem .7rem;
-    }
-
     .feedback-box { background: #f7fbf8; }
 
     .history-card .table thead th {
@@ -485,21 +452,9 @@
             Southern Catanduanes Bikol → Tagalog
           </div>
           <div class="text-muted" style="font-size: 0.75rem;">
-            LoRA-Adapted NLLB-200 Neural Machine Translation
+            Southern Catanduanes language translation
           </div>
         </div>
-      </div>
-
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <span class="hw-pill">
-          <span class="status-dot"></span>
-          <span>{{ health.device }} · {{ health.precision }}</span>
-        </span>
-
-        <span class="hw-pill font-mono">
-          <i class="bi bi-gpu-card text-primary"></i>
-          <span>{{ health.static_vram_mb }} / {{ health.total_vram_mb }} MB</span>
-        </span>
       </div>
     </div>
   </nav>
@@ -520,7 +475,7 @@
         </h1>
 
         <p>
-          Translate Southern Catanduanes Bikol into Tagalog with your adapted neural translation model.
+          Translate Southern Catanduanes Bikol into Tagalog.
         </p>
       </div>
 
@@ -529,34 +484,6 @@
       </div>
     </section>
 
-    <!-- Model Info Strip -->
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 px-2 mb-3 text-muted"
-         style="font-size: 0.78rem;">
-
-      <div class="d-flex flex-wrap align-items-center gap-2">
-        <span>
-          <i class="bi bi-cpu me-1"></i>
-          Base:
-          <code class="text-dark">{{ health.base_model }}</code>
-        </span>
-
-        <span>•</span>
-
-        <span>
-          <i class="bi bi-layers me-1"></i>
-          Adapter:
-          <code class="text-primary">{{ health.lora_adapter }}</code>
-        </span>
-      </div>
-
-      <div>
-        <span>
-          Startup Load:
-          <strong class="text-dark">{{ health.load_time_s }}s</strong>
-        </span>
-      </div>
-    </div>
-
     <!-- Main Translator Card -->
     <div class="translator-shell mb-4">
 
@@ -564,8 +491,11 @@
       <div class="lang-header row g-0 align-items-center">
 
         <div class="col-md-6 d-flex justify-content-between align-items-center pe-md-3 mb-2 mb-md-0">
-          <div class="lang-badge">
-            <span>Southern Catanduanes Bikol</span>
+          <div class="lang-badge flex-column align-items-start">
+            <label for="sourceLang" class="small fw-semibold">Source language</label>
+            <select id="sourceLang" class="form-select form-select-sm" required>
+              <option value="bcl-south" selected>Southern Catanduanes Bikol</option>
+            </select>
             <span class="lang-tag">San Miguel / Mid-South</span>
           </div>
 
@@ -578,9 +508,11 @@
         </div>
 
         <div class="col-md-6 d-flex justify-content-between align-items-center ps-md-3">
-          <div class="lang-badge">
-            <span>Tagalog</span>
-            <span class="lang-tag lang-tag-tgt font-mono">tgl_Latn</span>
+          <div class="lang-badge flex-column align-items-start">
+            <label for="targetLang" class="small fw-semibold">Target language</label>
+            <select id="targetLang" class="form-select form-select-sm" required>
+              <option value="tgl_Latn" selected>Tagalog</option>
+            </select>
           </div>
 
           <button type="button"
@@ -648,23 +580,15 @@
 
           <div class="px-3 pb-3 pt-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
 
-            <div class="d-flex flex-wrap gap-2">
-
-              <span class="metric-pill font-mono">
-                <i class="bi bi-lightning-charge-fill text-warning"></i>
-                <span id="latencyMetric">— ms</span>
+            <div class="output-metadata">
+              <span>
+                <i class="bi bi-lightning-charge-fill text-warning me-1"></i>
+                Inference time: <strong id="inferenceTimeMetric">—</strong>
               </span>
-
-              <span class="metric-pill font-mono">
-                <i class="bi bi-memory text-primary"></i>
-                <span id="vramMetric">— MB</span>
+              <span>
+                <i class="bi bi-graph-up text-success me-1"></i>
+                Uncalibrated model confidence: <strong id="confidenceMetric">—</strong>
               </span>
-
-              <span class="metric-pill font-mono">
-                <i class="bi bi-hash text-secondary"></i>
-                <span id="recordIdMetric">—</span>
-              </span>
-
             </div>
           </div>
         </div>
@@ -673,24 +597,7 @@
       <!-- Action Footer -->
       <div class="px-4 py-3 bg-white border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
 
-        <div class="d-flex align-items-center gap-2">
-
-          <label for="numBeams"
-                 class="text-muted mb-0"
-                 style="font-size: 0.82rem; font-weight: 500;">
-            <i class="bi bi-sliders2 me-1"></i>
-            Beam Width:
-          </label>
-
-          <select id="numBeams"
-                  class="form-select form-select-sm rounded-3 w-auto"
-                  style="font-size: 0.82rem;">
-            <option value="1">1 (Greedy · Fastest)</option>
-            <option value="2">2 (Balanced)</option>
-            <option value="4" selected>4 (Default · Best Quality)</option>
-            <option value="6">6 (Wide Search)</option>
-          </select>
-
+        <div class="d-flex flex-wrap align-items-center gap-2">
           <span class="text-muted d-none d-lg-inline ms-2"
                 style="font-size: 0.75rem;">
             Press
@@ -750,18 +657,46 @@
           </div>
         </div>
       </div>
+
+      <!-- Separate inaccurate-translation report -->
+      <div id="reportCard" class="feedback-box d-none mt-2">
+        <div class="row align-items-end g-2">
+          <div class="col-md-8">
+            <label for="reportProblem" class="small fw-semibold text-secondary">
+              Describe the translation problem
+            </label>
+            <textarea
+              id="reportProblem"
+              class="form-control form-control-sm rounded-3"
+              rows="2"
+              maxlength="1000"
+              required
+              placeholder="Explain what is inaccurate in this translation..."
+            ></textarea>
+          </div>
+          <div class="col-md-4">
+            <button type="button"
+                    id="reportInaccurateBtn"
+                    class="btn btn-sm btn-outline-danger rounded-3 px-3">
+              Report Inaccurate Translation
+            </button>
+            <span id="reportStatus"
+                  class="small d-block mt-2"
+                  role="status"
+                  aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- SQLite Audit Log Card -->
+    <!-- Translation History -->
     <div class="history-card">
       <div class="px-4 py-3 bg-white border-bottom d-flex justify-content-between align-items-center">
         <div class="d-flex align-items-center gap-2">
-          <i class="bi bi-database-check text-primary"></i>
+          <i class="bi bi-clock-history text-primary"></i>
           <h6 class="mb-0 fw-bold" style="font-size: 0.92rem;">
-            Translation Audit Logs
+            Translation History
           </h6>
-          <span class="badge rounded-pill bg-light text-secondary border"
-                style="font-size: 0.7rem;">SQLite</span>
         </div>
 
         <button type="button"
@@ -776,19 +711,15 @@
                style="font-size: 0.86rem;">
           <thead>
             <tr>
-              <th style="width: 60px;">ID</th>
               <th>Southern Bikol Source</th>
               <th>Tagalog Translation</th>
-              <th style="width: 80px;">Beams</th>
-              <th style="width: 110px;">Latency</th>
-              <th style="width: 120px;">Peak VRAM</th>
               <th style="width: 95px;">Rating</th>
             </tr>
           </thead>
 
           <tbody id="historyTableBody">
             <tr>
-              <td colspan="7" class="text-center text-muted py-4">
+              <td colspan="3" class="text-center text-muted py-4">
                 Loading translation logs...
               </td>
             </tr>
@@ -810,17 +741,21 @@
     const translateIcon = document.getElementById("translateIcon");
     const copyBtn = document.getElementById("copyBtn");
     const clearBtn = document.getElementById("clearBtn");
-    const numBeamsEl = document.getElementById("numBeams");
+    const sourceLangEl = document.getElementById("sourceLang");
+    const targetLangEl = document.getElementById("targetLang");
 
-    const latencyMetricEl = document.getElementById("latencyMetric");
-    const vramMetricEl = document.getElementById("vramMetric");
-    const recordIdMetricEl = document.getElementById("recordIdMetric");
+    const inferenceTimeMetricEl = document.getElementById("inferenceTimeMetric");
+    const confidenceMetricEl = document.getElementById("confidenceMetric");
 
     const feedbackCard = document.getElementById("feedbackCard");
     const starButtons = document.querySelectorAll(".star-btn");
     const feedbackNoteEl = document.getElementById("feedbackNote");
     const saveFeedbackBtn = document.getElementById("saveFeedbackBtn");
     const feedbackStatusEl = document.getElementById("feedbackStatus");
+    const reportCard = document.getElementById("reportCard");
+    const reportProblemEl = document.getElementById("reportProblem");
+    const reportInaccurateBtn = document.getElementById("reportInaccurateBtn");
+    const reportStatusEl = document.getElementById("reportStatus");
     const historyTableBody = document.getElementById("historyTableBody");
 
     // Character counter
@@ -875,12 +810,17 @@
       translatedOutputEl.classList.add("output-placeholder");
       copyBtn.disabled = true;
       feedbackCard.classList.add("d-none");
+      reportCard.classList.add("d-none");
 
       currentTranslationId = null;
+      updateStars(0);
+      feedbackNoteEl.value = "";
+      reportProblemEl.value = "";
+      feedbackStatusEl.textContent = "";
+      reportStatusEl.textContent = "";
 
-      latencyMetricEl.textContent = "— ms";
-      vramMetricEl.textContent = "— MB";
-      recordIdMetricEl.textContent = "—";
+      inferenceTimeMetricEl.textContent = "—";
+      confidenceMetricEl.textContent = "—";
     });
 
     // Copy translation
@@ -927,7 +867,7 @@
         if (!data.items || data.items.length === 0) {
           historyTableBody.innerHTML = `
             <tr>
-              <td colspan="7" class="text-center text-muted py-4">
+              <td colspan="3" class="text-center text-muted py-4">
                 No translations recorded yet. Try translating a sentence above!
               </td>
             </tr>
@@ -944,14 +884,10 @@
 
             return `
               <tr>
-                <td class="text-muted font-mono">#${item.id}</td>
                 <td>${escapeHtml(item.source_text)}</td>
                 <td class="fw-medium text-dark">
                   ${escapeHtml(item.translated_text)}
                 </td>
-                <td class="font-mono">${item.num_beams}</td>
-                <td class="font-mono">${item.latency_ms} ms</td>
-                <td class="font-mono">${item.peak_vram_mb} MB</td>
                 <td>${ratingBadge}</td>
               </tr>
             `;
@@ -961,8 +897,8 @@
       } catch (err) {
         historyTableBody.innerHTML = `
           <tr>
-            <td colspan="7" class="text-center text-danger py-4">
-              Failed to load translation logs.
+            <td colspan="3" class="text-center text-danger py-4">
+              Failed to load translation history.
             </td>
           </tr>
         `;
@@ -982,17 +918,23 @@
       translateSpinner.classList.remove("d-none");
       translateIcon.classList.add("d-none");
 
+      currentTranslationId = null;
+      copyBtn.disabled = true;
+      feedbackCard.classList.add("d-none");
+      reportCard.classList.add("d-none");
       feedbackStatusEl.textContent = "";
+      reportStatusEl.textContent = "";
 
       try {
-        const res = await fetch("/api/translate", {
+        const res = await fetch("/api/v1/translate", {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            text: text,
-            num_beams: Number(numBeamsEl.value)
+            source_text: text,
+            source_lang: sourceLangEl.value,
+            target_lang: targetLangEl.value
           })
         });
 
@@ -1007,21 +949,24 @@
 
         copyBtn.disabled = false;
 
-        latencyMetricEl.textContent =
-          `${data.latency_ms} ms`;
+        inferenceTimeMetricEl.textContent =
+          `${data.inference_latency_ms} ms`;
 
-        vramMetricEl.textContent =
-          `${data.peak_vram_mb} MB`;
-
-        recordIdMetricEl.textContent =
-          `#${data.id}`;
+        const confidence = Number(data.confidence_score);
+        confidenceMetricEl.textContent = Number.isFinite(confidence)
+          ? `${(confidence * 100).toFixed(1)}%`
+          : "Unavailable";
 
         currentTranslationId = data.id;
 
         updateStars(0);
         feedbackNoteEl.value = "";
+        reportProblemEl.value = "";
+        feedbackStatusEl.textContent = "";
+        reportStatusEl.textContent = "";
 
         feedbackCard.classList.remove("d-none");
+        reportCard.classList.remove("d-none");
 
         await loadHistory();
 
@@ -1084,6 +1029,56 @@
 
       } finally {
         saveFeedbackBtn.disabled = false;
+      }
+    });
+
+    // Report an inaccurate translation separately from the star rating.
+    reportInaccurateBtn.addEventListener("click", async () => {
+      const problemDescription = reportProblemEl.value.trim();
+
+      if (!currentTranslationId) {
+        reportStatusEl.textContent = "Translate text before submitting a report.";
+        reportStatusEl.className = "small d-block mt-2 text-danger";
+        return;
+      }
+
+      if (!problemDescription) {
+        reportStatusEl.textContent = "Describe the translation problem first.";
+        reportStatusEl.className = "small d-block mt-2 text-danger";
+        reportProblemEl.focus();
+        return;
+      }
+
+      reportInaccurateBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/reports/inaccurate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            translation_id: currentTranslationId,
+            problem_description: problemDescription
+          })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.detail || "Could not submit the report.");
+        }
+
+        reportStatusEl.textContent = "Report submitted. Thank you.";
+        reportStatusEl.className = "small d-block mt-2 text-success fw-medium";
+        reportProblemEl.value = "";
+
+      } catch (err) {
+        reportStatusEl.textContent = err.message;
+        reportStatusEl.className = "small d-block mt-2 text-danger";
+
+      } finally {
+        reportInaccurateBtn.disabled = false;
       }
     });
 
